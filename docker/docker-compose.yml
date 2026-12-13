@@ -4,7 +4,7 @@ services:
     command: jekyll serve --incremental
     environment:
       - FORCE_POLLING=true
-    image: jekyll/jekyll:latest@sha256:9964cb159c2c423444985a7ee546f7817ddede8126ef64f188feee5dd02a9cb4
+    image: jekyll/jekyll:latest@sha256:b25f1605920998c484d492fe33716af0a15c12a41997619e616b25003a64928a
     volumes:
       - ..:/srv/jekyll
       - ../vendor/bundle:/usr/local/bundle
