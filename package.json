@@ -23,7 +23,7 @@
   },
   "homepage": "https://github.com/ATGardner/atgardner.github.com#readme",
   "devDependencies": {
-    "@babel/core": "8.1.8",
+    "@babel/core": "8.1.9",
     "@babel/polyfill": "7.12.1",
     "@babel/preset-env": "8.1.5",
     "@babel/eslint-parser": "8.1.8",
@@ -37,7 +37,7 @@
     "prettier": "3.10.3",
     "remark-cli": "12.0.1",
     "remark-preset-lint-recommended": "7.0.1",
-    "webpack": "5.114.0",
+    "webpack": "5.114.1",
     "webpack-cli": "7.3.3",
     "whatwg-fetch": "3.6.20"
   },
