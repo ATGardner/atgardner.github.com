@@ -1,0 +1,43 @@
+---
+import Base from '../layouts/Base.astro';
+import Excerpt from './Excerpt.astro';
+import {pageCount, pageUrl, type Post} from '../lib/posts';
+import {SITE} from '../site';
+
+interface Props {
+  posts: Post[];
+  page: number;
+}
+
+const {posts, page} = Astro.props;
+const total = pageCount(posts);
+const from = (page - 1) * SITE.postsPerPage;
+const shown = posts.slice(from, from + SITE.postsPerPage);
+---
+
+<Base>
+  <div class="home">
+    <h1 class="page-heading">Posts</h1>
+    {shown.map((post) => (
+      <Excerpt post={post} />
+    ))}
+    <div class="pagination">
+      {page > 1 && (
+        <a href={pageUrl(page - 1)} class="previous">
+          Previous
+        </a>
+      )}
+      <span class="page_number">
+        Page: {page} of {total}
+      </span>
+      {page < total && (
+        <a href={pageUrl(page + 1)} class="next">
+          Next
+        </a>
+      )}
+    </div>
+    <p class="rss-subscribe">
+      subscribe <a href="/feed.xml">via RSS</a>
+    </p>
+  </div>
+</Base>

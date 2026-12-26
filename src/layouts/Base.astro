@@ -1,0 +1,52 @@
+---
+import '../styles/main.scss';
+import Footer from '../components/Footer.astro';
+import Header from '../components/Header.astro';
+import {SITE} from '../site';
+
+interface Props {
+  title?: string;
+  description?: string;
+  lang?: string;
+}
+
+const {
+  title = SITE.title,
+  description = SITE.description,
+  lang = 'en',
+} = Astro.props;
+const canonical = new URL(
+  Astro.url.pathname.replace(/index\.html$/, ''),
+  Astro.site,
+);
+---
+
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link
+      href="https://fonts.googleapis.com/css?family=Noto+Sans:400,700"
+      rel="stylesheet"
+    />
+    <link rel="canonical" href={canonical} />
+    <link
+      rel="alternate"
+      type="application/rss+xml"
+      title={SITE.title}
+      href="/feed.xml"
+    />
+  </head>
+  <body>
+    <Header />
+    <main class="page-content" aria-label="Content">
+      <div class="wrapper">
+        <slot />
+      </div>
+    </main>
+    <Footer />
+  </body>
+</html>

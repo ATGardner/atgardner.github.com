@@ -1,0 +1,40 @@
+---
+import {Image} from 'astro:assets';
+import {excerptHtml, formatDay, type Post} from '../lib/posts';
+
+interface Props {
+  post: Post;
+}
+
+const {post} = Astro.props;
+const {title, date, permalink, thumbnail} = post.data;
+---
+
+<div class="excerpt">
+  <div class="header">
+    <h1>
+      <a href={permalink}>{title}</a>
+    </h1>
+    <span class="date">{formatDay(date)}</span>
+  </div>
+  <div class="body">
+    {thumbnail && (
+      <div class="thumbnail">
+        <figure>
+          {typeof thumbnail === 'string' ? (
+            <img src={thumbnail} alt="" loading="lazy" />
+          ) : (
+            <Image
+              src={thumbnail}
+              alt=""
+              width={144}
+              height={144}
+              fit="cover"
+            />
+          )}
+        </figure>
+      </div>
+    )}
+    <div class="content" set:html={excerptHtml(post)} />
+  </div>
+</div>

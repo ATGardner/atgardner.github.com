@@ -1,0 +1,70 @@
+---
+import TrailData from '../components/TrailData.astro';
+import {excerptText, formatDay, tagUrl, type Post} from '../lib/posts';
+import Base from './Base.astro';
+
+interface Props {
+  post: Post;
+  older?: Post;
+  newer?: Post;
+}
+
+const {post, older, newer} = Astro.props;
+const {title, date, author, start, end, tags} = post.data;
+---
+
+<Base title={title} description={excerptText(post)}>
+  <article class="post" itemscope itemtype="http://schema.org/BlogPosting">
+    <header class="post-header">
+      <h1 class="post-title" itemprop="name headline">
+        {title}
+      </h1>
+      <div class="post-meta">
+        <time datetime={date} itemprop="datePublished">
+          {formatDay(date)}
+        </time>
+        {author && (
+          <>
+            {' '}
+            •{' '}
+            <span
+              itemprop="author"
+              itemscope
+              itemtype="http://schema.org/Person">
+              <span itemprop="name">{author}</span>
+            </span>
+          </>
+        )}
+        {start !== undefined && end !== undefined && (
+          <TrailData start={start} end={end} />
+        )}
+        {tags.length > 0 && (
+          <ul class="tags">
+            {tags.map((tag) => (
+              <li>
+                <a href={tagUrl(tag)} rel="tag">
+                  {tag}
+                </a>
+              </li>
+            ))}
+          </ul>
+        )}
+      </div>
+    </header>
+    <div class="post-content" itemprop="articleBody">
+      <slot />
+    </div>
+    <div class="pagination">
+      {older && (
+        <a href={older.data.permalink} class="previous">
+          ← {older.data.title}
+        </a>
+      )}
+      {newer && (
+        <a href={newer.data.permalink} class="next">
+          {newer.data.title} →
+        </a>
+      )}
+    </div>
+  </article>
+</Base>

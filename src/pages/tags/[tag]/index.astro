@@ -1,0 +1,26 @@
+---
+import Excerpt from '../../../components/Excerpt.astro';
+import Base from '../../../layouts/Base.astro';
+import {getPosts, groupByTag} from '../../../lib/posts';
+
+export async function getStaticPaths() {
+  return [...groupByTag(await getPosts())].map(([tag, props]) => ({
+    params: {tag},
+    props,
+  }));
+}
+
+const {name, posts} = Astro.props;
+---
+
+<Base title={`Posts tagged ${name}`}>
+  <div class="home">
+    <h1 class="page-heading">Posts tagged {name}</h1>
+    {posts.map((post) => (
+      <Excerpt post={post} />
+    ))}
+    <p>
+      <a href="/tags/">All tags</a>
+    </p>
+  </div>
+</Base>

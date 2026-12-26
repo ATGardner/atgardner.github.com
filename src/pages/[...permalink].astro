@@ -1,0 +1,41 @@
+---
+import {getCollection, render} from 'astro:content';
+import Figure from '../components/Figure.astro';
+import Iframe from '../components/Iframe.astro';
+import YouTube from '../components/YouTube.astro';
+import PageLayout from '../layouts/Page.astro';
+import PostLayout from '../layouts/Post.astro';
+import {getPosts} from '../lib/posts';
+
+export async function getStaticPaths() {
+  const route = (permalink: string) => ({
+    permalink: permalink.slice(1).replace(/\.html$/, ''),
+  });
+  const posts = await getPosts();
+  const pages = await getCollection('pages');
+  return [
+    ...posts.map((post, i) => ({
+      params: route(post.data.permalink),
+      props: {post, newer: posts[i - 1], older: posts[i + 1], page: undefined},
+    })),
+    ...pages.map((page) => ({
+      params: route(page.data.permalink),
+      props: {page, post: undefined, newer: undefined, older: undefined},
+    })),
+  ];
+}
+
+const {post, page, newer, older} = Astro.props;
+const {Content} = await render((post ?? page)!);
+const components = {Figure, Iframe, YouTube};
+---
+
+{post ? (
+  <PostLayout post={post} newer={newer} older={older}>
+    <Content components={components} />
+  </PostLayout>
+) : (
+  <PageLayout title={page!.data.title} rtl={page!.data.rtl}>
+    <Content components={components} />
+  </PageLayout>
+)}

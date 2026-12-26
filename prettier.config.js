@@ -1,5 +1,3 @@
-/** @format */
-
 module.exports = {
   tabWidth: 2,
   useTabs: false,
@@ -9,4 +7,6 @@ module.exports = {
   bracketSpacing: false,
   bracketSameLine: true,
   proseWrap: 'preserve',
+  plugins: ['prettier-plugin-astro'],
+  overrides: [{files: '*.astro', options: {parser: 'astro'}}],
 };

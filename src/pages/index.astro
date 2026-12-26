@@ -1,0 +1,6 @@
+---
+import PostList from '../components/PostList.astro';
+import {getPosts} from '../lib/posts';
+---
+
+<PostList posts={await getPosts()} page={1} />

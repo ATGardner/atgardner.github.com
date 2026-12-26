@@ -1,0 +1,87 @@
+@use 'minima/base';
+@use 'minima/layout';
+
+// Pictures carry their size in the page; keep the proportions when they shrink.
+img {
+  height: auto;
+}
+
+body {
+  font-family: 'Noto Sans', sans-serif;
+
+  .home {
+    .excerpt {
+      .body {
+        display: flex;
+
+        .thumbnail {
+          margin: 5px;
+          max-width: 72px;
+        }
+
+        .content {
+          flex: 1;
+        }
+      }
+    }
+  }
+
+  figcaption {
+    text-align: center;
+  }
+
+  .small {
+    font-size: 12px;
+  }
+
+  .pagination {
+    text-align: center;
+
+    .previous {
+      float: left;
+    }
+
+    .next {
+      float: right;
+    }
+  }
+
+  .screen-shot {
+    width: 180px;
+  }
+
+  .post-meta .trail-data {
+    list-style: none;
+    font-size: 12px;
+    font-style: italic;
+  }
+
+  .tags {
+    list-style: none;
+    margin: 5px 0 0;
+
+    li {
+      display: inline-block;
+    }
+  }
+
+  .post-content iframe {
+    max-width: 100%;
+    border: 0;
+  }
+
+  .heb {
+    direction: rtl;
+  }
+
+  .eng {
+    direction: ltr;
+  }
+
+  ol,
+  ul {
+    li {
+      margin-right: 1em;
+    }
+  }
+}

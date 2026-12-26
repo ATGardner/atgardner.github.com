@@ -1,0 +1,17 @@
+---
+interface Props {
+  id: string;
+  params?: string;
+}
+
+const {id, params} = Astro.props;
+const src = `https://www.youtube.com/embed/${id}${params ? `?${params}` : ''}`;
+---
+
+<iframe
+  title="YouTube video player"
+  src={src}
+  width="640"
+  height="390"
+  loading="lazy"
+  allowfullscreen></iframe>
