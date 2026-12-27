@@ -1,13 +1,14 @@
 ---
 import {Image} from 'astro:assets';
-import {excerptHtml, formatDay, type Post} from '../lib/posts';
+import {excerptHtml, firstPicture, formatDay, type Post} from '../lib/posts';
 
 interface Props {
   post: Post;
 }
 
 const {post} = Astro.props;
-const {title, date, permalink, thumbnail} = post.data;
+const {title, date, permalink} = post.data;
+const thumbnail = firstPicture(post);
 ---
 
 <div class="excerpt">
@@ -21,17 +22,7 @@ const {title, date, permalink, thumbnail} = post.data;
     {thumbnail && (
       <div class="thumbnail">
         <figure>
-          {typeof thumbnail === 'string' ? (
-            <img src={thumbnail} alt="" loading="lazy" />
-          ) : (
-            <Image
-              src={thumbnail}
-              alt=""
-              width={144}
-              height={144}
-              fit="cover"
-            />
-          )}
+          <Image src={thumbnail} alt="" width={144} height={144} fit="cover" />
         </figure>
       </div>
     )}

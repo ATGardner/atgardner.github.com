@@ -1,4 +1,5 @@
 import {getCollection, type CollectionEntry} from 'astro:content';
+import type {ImageMetadata} from 'astro';
 import {marked} from 'marked';
 import {SITE} from '../site';
 
@@ -10,6 +11,26 @@ export async function getPosts(): Promise<Post[]> {
   return posts.sort(
     (a, b) => Date.parse(b.data.date) - Date.parse(a.data.date),
   );
+}
+
+const pictures = import.meta.glob<{default: ImageMetadata}>(
+  '../content/posts/*/*.{jpg,jpeg,png,webp,gif}',
+  {eager: true},
+);
+
+/** The first picture in a post's text, shown as its thumbnail in lists. */
+export function firstPicture(post: Post): ImageMetadata | undefined {
+  const body = post.body ?? '';
+  // <Figure src={name} /> or ![Alt text](./file.jpg), whichever comes first.
+  const use = /<Figure\s[^>]*?src=\{(\w+)\}|!\[[^\]]*\]\(\.\/([^)\s]+)/.exec(
+    body,
+  );
+  if (!use) return undefined;
+  const [, name, direct] = use;
+  const file =
+    direct ??
+    new RegExp(`^import ${name} from ['"]\\./(.+)['"]`, 'm').exec(body)?.[1];
+  return pictures[`../content/posts/${post.id}/${file}`]?.default;
 }
 
 /** "May 17, 2016": the day as written in the post, whatever the timezone. */
