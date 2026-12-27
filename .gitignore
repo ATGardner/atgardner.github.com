@@ -100,6 +100,3 @@ vendor
 # Astro
 dist
 .astro
-
-# Your own copies of missing pictures, only needed during the migration
-migration/manual
