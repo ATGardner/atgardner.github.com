@@ -38,7 +38,7 @@
     "remark-cli": "12.0.1",
     "remark-preset-lint-recommended": "7.0.1",
     "webpack": "5.114.3",
-    "webpack-cli": "7.3.3",
+    "webpack-cli": "7.3.4",
     "whatwg-fetch": "3.6.20"
   },
   "remarkConfig": {
