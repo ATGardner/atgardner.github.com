@@ -4,6 +4,7 @@ import path from 'node:path';
 import {parse} from 'yaml';
 
 export const MANIFEST = 'migration/image-manifest.json';
+export const MANUAL = 'migration/manual';
 
 /** General posts that keep the (UTC) address Jekyll gave them. */
 export const KEEP_UTC = new Set([
@@ -82,3 +83,52 @@ export function attributes(text) {
 }
 
 export const INCLUDE = /\{%\s*include\s+(\w+)\.html\s([\s\S]*?)%\}/g;
+
+/** Every Blogger or Google picture the posts use, by key. */
+export function listPictures() {
+  const jobs = new Map();
+  for (const {stem, dir, data, body} of readSources()) {
+    const uses = [...body.matchAll(INCLUDE)]
+      .filter(([, name]) => name === 'image')
+      .map(([, , rest]) => attributes(rest));
+    if (data.thumbnail) uses.push({src: data.thumbnail});
+    for (const {src: url, caption} of uses.filter(({src}) =>
+      isRemoteImage(src),
+    )) {
+      const key = `${stem}|${imageId(url)}`;
+      const name = pictureName(url);
+      const job = jobs.get(key) ?? {
+        key,
+        stem,
+        dir,
+        name,
+        title: data.title,
+        caption: '',
+        urls: [],
+      };
+      job.caption ||= caption?.replace(/<[^>]+>/g, '') ?? '';
+      // Prefer https, but keep the address as written: the Wayback Machine may
+      // know only that one.
+      job.urls.push(url);
+      jobs.set(key, job);
+    }
+  }
+  return jobs;
+}
+
+// Windows does not allow some of the characters phones put in file names.
+export const safeName = (name) => name.replace(/[<>:"/\\|?*%]/g, '-');
+const bare = (name) =>
+  safeName(name)
+    .replaceAll('+', ' ')
+    .toLowerCase()
+    .replace(/\.\w{3,4}$/, '');
+
+/** Your own copies, by name without the file type. */
+export function readManual() {
+  const names = fs.existsSync(MANUAL) ? fs.readdirSync(MANUAL) : [];
+  return new Map(names.map((name) => [bare(name), name]));
+}
+
+export const findManual = (manual, {name, stem}) =>
+  manual.get(bare(`${stem}-${name}`)) ?? manual.get(bare(name));

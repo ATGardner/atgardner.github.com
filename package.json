@@ -12,7 +12,8 @@
     "lint": "prettier --check \"src/**/*.{astro,ts,scss}\" \"migration/**/*.mjs\"",
     "images": "node migration/rescue-images.mjs",
     "convert": "node migration/convert-posts.mjs",
-    "verify": "node migration/check-site.mjs"
+    "verify": "node migration/check-site.mjs",
+    "pick": "node migration/pick-images.mjs"
   },
   "repository": {
     "type": "git",

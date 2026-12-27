@@ -5,7 +5,8 @@
 //
 // Safe to stop and re-run: pictures already saved are skipped. For the ones in
 // migration/missing.html, put your own copy in migration/manual/ under the file
-// name shown there (any picture type), and run it again.
+// name shown there (any picture type), and run it again. To pick your copies
+// from a folder instead, use npm run pick.
 //
 //   npm run images -- --no-archive     skip the slow Wayback Machine search
 import {execFileSync} from 'node:child_process';
@@ -14,17 +15,15 @@ import path from 'node:path';
 import sharp from 'sharp';
 import {
   atSize,
-  attributes,
+  findManual,
   imageId,
-  INCLUDE,
-  isRemoteImage,
+  listPictures,
   MANIFEST,
-  pictureName,
+  MANUAL,
   readJson,
-  readSources,
+  readManual,
 } from './lib.mjs';
 
-const MANUAL = 'migration/manual';
 const MISSING = 'migration/missing.csv';
 const CHECKLIST = 'migration/missing.html';
 const useArchive = !process.argv.includes('--no-archive');
@@ -32,33 +31,7 @@ const WORKERS = 4;
 const pause = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
 const manifest = readJson(MANIFEST, {});
-const jobs = new Map();
-for (const {stem, dir, data, body} of readSources()) {
-  const uses = [...body.matchAll(INCLUDE)]
-    .filter(([, name]) => name === 'image')
-    .map(([, , rest]) => attributes(rest));
-  if (data.thumbnail) uses.push({src: data.thumbnail});
-  for (const {src: url, caption} of uses.filter(({src}) =>
-    isRemoteImage(src),
-  )) {
-    const key = `${stem}|${imageId(url)}`;
-    const name = pictureName(url);
-    const job = jobs.get(key) ?? {
-      key,
-      stem,
-      dir,
-      name,
-      title: data.title,
-      caption: '',
-      urls: [],
-    };
-    job.caption ||= caption?.replace(/<[^>]+>/g, '') ?? '';
-    // Prefer https, but keep the address as written: the Wayback Machine may
-    // know only that one.
-    job.urls.push(url);
-    jobs.set(key, job);
-  }
-}
+const jobs = listPictures();
 
 // Fixed before any download, so names never depend on download order.
 const taken = new Map();
@@ -73,14 +46,7 @@ for (const job of jobs.values()) {
   job.base = n === 1 ? base : `${base}-${n}`;
 }
 
-const bare = (name) => name.toLowerCase().replace(/\.\w{3,4}$/, '');
-const manual = new Map(
-  fs.existsSync(MANUAL)
-    ? fs
-        .readdirSync(MANUAL)
-        .map((name) => [bare(name.replaceAll('+', ' ')), name])
-    : [],
-);
+const manual = readManual();
 
 /** Returns {bytes, pixels}, or {why} when there is no picture. */
 async function get(url, tries = 3) {
@@ -160,8 +126,7 @@ function wayback(url) {
 }
 
 async function find(job) {
-  const own =
-    manual.get(bare(job.name)) ?? manual.get(bare(`${job.stem}-${job.name}`));
+  const own = findManual(manual, job);
   if (own) {
     const bytes = fs.readFileSync(path.join(MANUAL, own));
     return {bytes, from: 'manual'};
