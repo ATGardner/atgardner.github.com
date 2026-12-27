@@ -53,11 +53,22 @@ const SIZE = /\/(?:[swh]\d+(?:-[a-z0-9-]+)?)(?=\/[^/]+$)/;
 /** The same picture at any size, on any of the host's servers, has one id. */
 export const imageId = (url) => new URL(url).pathname.replace(SIZE, '');
 
+/** The file name a person would recognise. Some addresses are encoded twice,
+ *  and Blogger writes spaces as plus signs. */
+export function pictureName(url) {
+  const name = path.posix.basename(imageId(url));
+  return decodeURIComponent(decodeURIComponent(name)).replaceAll('+', ' ');
+}
+
 /** The address of a picture at a given size: s0 asks for the original. */
 export function atSize(url, size) {
   const clean = url.replace(/^http:/, 'https:').replace(SIZE, '');
   return clean.replace(/\/([^/]+)$/, `/${size}/$1`);
 }
+
+const ENTITIES = {quot: '"', apos: "'", lt: '<', gt: '>', amp: '&'};
+const decode = (text) =>
+  text.replace(/&(quot|apos|lt|gt|amp);/g, (_, name) => ENTITIES[name]);
 
 /** Attributes of a Liquid include; values may be wrapped over two lines. */
 export function attributes(text) {
@@ -65,7 +76,7 @@ export function attributes(text) {
   for (const [, key, dq, sq] of text.matchAll(
     /(\w+)=(?:"([^"]*)"|'([^']*)')/g,
   )) {
-    attrs[key] = (dq ?? sq).replace(/\s*\n\s*/g, ' ').trim();
+    attrs[key] = decode((dq ?? sq).replace(/\s*\n\s*/g, ' ').trim());
   }
   return attrs;
 }
