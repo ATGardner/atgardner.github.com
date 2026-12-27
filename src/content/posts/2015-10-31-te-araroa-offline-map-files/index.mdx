@@ -17,9 +17,11 @@ blogger_orig_url: http://pct14.blogspot.com/2015/10/te-araroa-offline-map-files.
 mapName: ta
 ---
 
+import img1 from './ta.png';
+
 A while ago a friend of mine asked for some help in getting maps for his upcoming [Te Araroa] hike, on his smart phone. I decided to create an offline map file for his use, and I am now sharing it with anyone else who might be interested.
 
-<Figure src="https://3.bp.blogspot.com/-MLETxPNRjS8/VvTE5LSoJxI/AAAAAAAFrNA/myZYYDnFkN822_JZmSvedv6CtmbsHyEjA/s1600/TA.png" />
+<Figure src={img1} />
 
 I started out by researching the services offered by [Landcare Research], and ended up using their TMS Tile servers for the Topo Base Map and a Text layer on top of it, to create a useful map of the trail. I wanted to use my own little app ([OMFG]) to download the tiles and create the offline map file, but unfortunately it can not handle creating a single map file from two tile sources (topo + text). So I ended up using the excellent [MOBAC] app, after making some minor code improvements. On smaller zoom levels, the map seems a bit empty, but at the zoom levels most people would normally navigate (13-15), it shows all the elevation contours, streams and rivers, roads and place names. It seems like a good map to have handy, on such a long trail.
 
