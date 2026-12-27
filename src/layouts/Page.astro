@@ -1,0 +1,21 @@
+---
+import Base from './Base.astro';
+
+interface Props {
+  title: string;
+  rtl?: boolean;
+}
+
+const {title, rtl = false} = Astro.props;
+---
+
+<Base title={title} lang={rtl ? 'he' : 'en'}>
+  <article class:list={['post', {heb: rtl}]} dir={rtl ? 'rtl' : undefined}>
+    <header class="post-header">
+      <h1 class="post-title">{title}</h1>
+    </header>
+    <div class="post-content">
+      <slot />
+    </div>
+  </article>
+</Base>

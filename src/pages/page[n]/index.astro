@@ -1,0 +1,14 @@
+---
+import PostList from '../../components/PostList.astro';
+import {getPosts, pageCount} from '../../lib/posts';
+
+export async function getStaticPaths() {
+  const posts = await getPosts();
+  return Array.from({length: pageCount(posts) - 1}, (_, i) => ({
+    params: {n: String(i + 2)},
+    props: {posts},
+  }));
+}
+---
+
+<PostList posts={Astro.props.posts} page={Number(Astro.params.n)} />

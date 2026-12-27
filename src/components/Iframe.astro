@@ -1,0 +1,17 @@
+---
+interface Props {
+  src: string;
+  title?: string;
+}
+
+const {src, title = 'Embedded content'} = Astro.props;
+---
+
+<figure>
+  <iframe
+    src={src}
+    title={title}
+    width="640"
+    height="480"
+    loading="lazy"></iframe>
+</figure>

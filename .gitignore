@@ -96,3 +96,7 @@ jspm_packages
 .yarn-integrity
 
 vendor
+
+# Astro
+dist
+.astro
