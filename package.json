@@ -7,7 +7,7 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "check": "astro check",
+    "check": "astro sync && tsc --noEmit --runExternalCode",
     "format": "prettier --write \"src/**/*.{astro,ts,scss}\" \"scripts/**/*.mjs\"",
     "lint": "prettier --check \"src/**/*.{astro,ts,scss}\" \"scripts/**/*.mjs\"",
     "images": "node scripts/shrink-images.mjs",
@@ -30,10 +30,10 @@
     "sharp": "0.35.6"
   },
   "devDependencies": {
-    "@astrojs/check": "0.9.12",
+    "@astrojs/ts-content-mapper": "0.2.1",
     "prettier": "3.10.3",
     "prettier-plugin-astro": "1.1.2",
-    "sass": "1.109.0",
-    "typescript": "6.0.3"
+    "sass": "2.3.0",
+    "typescript": "7.1.2"
   }
 }
