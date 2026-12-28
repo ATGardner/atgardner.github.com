@@ -9,6 +9,11 @@
     {
       "matchManagers": ["docker-compose"],
       "groupName": "Docker images"
+    },
+    {
+      "description": "@astrojs/check, which `npm run check` uses, does not support TypeScript 7 yet, so npm cannot install the two together. Remove this rule once its typescript peer range allows 7.",
+      "matchPackageNames": ["typescript"],
+      "allowedVersions": "<7"
     }
   ]
 }
